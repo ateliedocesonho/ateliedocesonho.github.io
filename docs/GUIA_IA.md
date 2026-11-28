@@ -169,7 +169,9 @@ e 4x. Mantenha `pointer-events-auto` nos controles; as bolinhas usam
 `christmasTheme.enabled` em `src/config.ts` liga e desliga o tema inteiro — com
 `false`, o botão de `id` `natal` também some da home (veja `visibleLinks` em
 `HomePage.tsx`). Com `true`, `src/components/theme/Snowfall.tsx` usa a lib
-`react-snowfall` (canvas) com flocos em SVG e
+[`react-snowfall`](https://github.com/cahilfoley/react-snowfall) (canvas) com a
+imagem `public/christimas/floco-de-neve.svg` (Snow, de Ankush Syal, via SVG
+Repo, CC Attribution — créditos no cabeçalho do arquivo) e
 `src/components/theme/SantaHat.tsx` coloca
 `public/christimas/gorro.png` sobre o canto superior esquerdo do botão de `id`
 `natal`. Pelos keyframes em `src/index.css`, o gorro cai de cima do botão e,
@@ -177,14 +179,19 @@ junto com o botão (`.christmas-button`), faz uma sacudida leve e contínua.
 
 Ambos são decorativos: `aria-hidden` e `pointer-events-none`. Com
 `prefers-reduced-motion`, a neve não é montada e as sacudidas são desligadas pela
-regra global em `src/index.css`. Se o SVG do floco falhar, a lib desenha círculos
-brancos como reserva. A neve é montada via `createPortal` em `document.body` (o
-canvas some se ficar preso ao `isolation` da home), com `z-0` e
-`pointer-events-none`; os flocos têm contorno vinho suave. Depois de
-`christmasTheme.backgroundDelayMs`, `src/components/theme/useChristmasDark.ts`
-aplica `.christmas-dark` na home: o fundo transita para vinho escuro e os textos
-e ícones ganham versão clara via `.home-*` em `src/index.css`, mantendo a neve
-visível.
+regra global em `src/index.css`. Se a imagem do floco falhar, a lib desenha círculos
+brancos como reserva. Seguindo o README da lib, o canvas recebe
+`style={{ position: 'fixed', width: '100vw', height: '100vh' }}`, mais `zIndex: 0`
+e `pointerEvents: 'none'`. Ele é montado via `createPortal` em `document.body`
+(sem o portal ele some dentro do `isolation` da home); os flocos têm contorno
+vinho suave. Depois de `christmasTheme.backgroundDelayMs`,
+`src/components/theme/useChristmasDark.ts`
+aplica `.is-dark` em `.christmas-backdrop`: o fundo vinho entra por `opacity`
+(compositor, sem repintar a tela a cada frame) e os textos e ícones ganham versão
+clara via `.home-*` em `src/index.css`, mantendo a neve visível. Para evitar
+custo extra em mobile, `.grain::after` (ruído `feTurbulence`) é desligado e o
+gorro não usa `drop-shadow`: ficou só `transform` com `will-change` nas duas
+animações contínuas.
 O gorro só existe no botão de Natal — o botão de delivery permanece sem gorro.
 Para desativar tudo, troque apenas a flag para `false`.
 

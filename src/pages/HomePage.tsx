@@ -26,13 +26,12 @@ const visibleLinks = christmasTheme.enabled
   : homeLinks.filter((link) => link.id !== 'natal')
 
 export function HomePage() {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   const dark = useChristmasDark(
     christmasTheme.enabled,
     christmasTheme.backgroundDelayMs,
   )
-
 
   useEffect(() => {
     if (visibleLinks.length !== 1) return
@@ -48,8 +47,12 @@ export function HomePage() {
 
   return (
     <main
-      className={`grain home-background relative flex min-h-[100svh] flex-col items-center overflow-hidden px-6 pb-8 pt-12 text-center ${dark ? 'christmas-dark' : 'bg-[#fbf8f3]'}`}
+      className={`grain relative flex min-h-[100svh] flex-col items-center overflow-hidden bg-[#fbf8f3] px-6 pb-8 pt-12 text-center ${dark ? 'christmas-dark' : ''}`}
     >
+      <div
+        aria-hidden="true"
+        className={`christmas-backdrop pointer-events-none absolute inset-0 ${dark ? 'is-dark' : ''}`}
+      />
       {christmasTheme.enabled && <Snowfall />}
       <div className="home-glow home-glow--left pointer-events-none absolute -left-28 top-32 h-64 w-64 rounded-full bg-[#f1e4da]/70 blur-3xl" />
       <div className="home-glow home-glow--right pointer-events-none absolute -right-28 bottom-24 h-72 w-72 rounded-full bg-[#f4e6e0]/80 blur-3xl" />
@@ -81,10 +84,11 @@ export function HomePage() {
               <>
                 {isChristmas && <SantaHat />}
                 <span
-                  className={`flex h-10 w-10 items-center justify-center rounded-full ${item.style === 'primary'
-                    ? 'bg-white/15'
-                    : 'bg-[#781f2b]/[.08]'
-                    }`}
+                  className={`flex h-10 w-10 items-center justify-center rounded-full ${
+                    item.style === 'primary'
+                      ? 'bg-white/15'
+                      : 'bg-[#781f2b]/[.08]'
+                  }`}
                 >
                   <Icon size={19} strokeWidth={1.8} />
                 </span>
@@ -93,10 +97,11 @@ export function HomePage() {
                     {item.label}
                   </span>
                   <span
-                    className={`home-button-description mt-0.5 block text-xs ${item.style === 'primary'
-                      ? 'text-white/75'
-                      : 'text-[#856f6a]'
-                      }`}
+                    className={`home-button-description mt-0.5 block text-xs ${
+                      item.style === 'primary'
+                        ? 'text-white/75'
+                        : 'text-[#856f6a]'
+                    }`}
                   >
                     {item.description}
                   </span>
@@ -104,11 +109,13 @@ export function HomePage() {
                 <ArrowRight size={17} className="opacity-65" />
               </>
             )
-            const className = `home-button home-button--${item.id} flex min-h-[70px] items-center gap-3 rounded-2xl px-4 text-sm shadow-sm transition duration-200 active:scale-[.98] ${isChristmas ? 'relative christmas-button' : ''
-              } ${item.style === 'primary'
+            const className = `home-button home-button--${item.id} flex min-h-[70px] items-center gap-3 rounded-2xl px-4 text-sm shadow-sm transition duration-200 active:scale-[.98] ${
+              isChristmas ? 'relative christmas-button' : ''
+            } ${
+              item.style === 'primary'
                 ? 'bg-[#781f2b] text-white shadow-[#781f2b]/15 hover:bg-[#641a25]'
                 : 'border border-[#eaded4] bg-white/85 text-[#541720] hover:border-[#781f2b]/40 hover:bg-white'
-              }`
+            }`
 
             return item.href.startsWith('#') ? (
               <Link key={item.id} to={item.href.slice(1)} className={className}>

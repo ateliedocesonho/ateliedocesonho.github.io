@@ -80,15 +80,26 @@ textarea:focus-visible {
   content: '';
 }
 
-/* Tema de Natal: o fundo vira vinho escuro depois do delay configurado. */
-.home-background {
-  transition:
-    background-color 1200ms ease,
-    color 1200ms ease;
+@media (max-width: 640px) {
+  /* feTurbulence em tela cheia é caro no mobile e fica atrás do fundo vinho. */
+  .grain::after {
+    display: none;
+  }
+}
+
+/* Tema de Natal: o fundo vinho entra por opacidade (compositor), sem repintar
+   a página inteira a cada frame enquanto a neve anima. */
+.christmas-backdrop {
+  background-color: #3a0d14;
+  opacity: 0;
+  transition: opacity 1200ms ease;
+}
+
+.christmas-backdrop.is-dark {
+  opacity: 1;
 }
 
 .christmas-dark {
-  background-color: #3a0d14;
   color: #fff6f2;
 }
 
@@ -100,6 +111,12 @@ textarea:focus-visible {
 .christmas-dark .home-glow--right {
   background: #a8323e;
   opacity: 0.4;
+}
+
+@media (max-width: 640px) {
+  .home-glow {
+    filter: blur(40px);
+  }
 }
 
 .christmas-dark .home-eyebrow,
@@ -369,12 +386,17 @@ textarea:focus-visible {
 }
 
 .santa-hat {
+  /* Só transform: o navegador promove a camada e não repinta a cada frame. */
+  will-change: transform;
+  backface-visibility: hidden;
   animation:
     santa-hat-drop 850ms cubic-bezier(0.2, 0.8, 0.3, 1) both,
     santa-hat-wiggle 2s ease-in-out 850ms infinite;
 }
 
 .christmas-button {
+  will-change: transform;
+  backface-visibility: hidden;
   animation: christmas-button-wiggle 2s ease-in-out infinite;
 }
 
