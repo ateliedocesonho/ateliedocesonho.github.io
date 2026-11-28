@@ -28,7 +28,7 @@ Se a branch `database` ainda não existir, o painel cria um commit órfão (sem
 copiar a `main`) contendo apenas o catálogo que já vem no site como ponto de
 partida. Só entram nessa branch os arquivos que o painel publica.
 
-> Mudanças no `main` (código, textos em `store.json`, fotos antigas) não sobrescrevem
+> Mudanças no `main` (código, textos em `src/config.ts`, fotos antigas) não sobrescrevem
 > o que foi editado no painel. Se quiser que uma alteração manual apareça no
 > catálogo editável, faça essa alteração também no JSON da branch `database`.
 

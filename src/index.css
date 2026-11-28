@@ -80,6 +80,70 @@ textarea:focus-visible {
   content: '';
 }
 
+/* Tema de Natal: o fundo vira vinho escuro depois do delay configurado. */
+.home-background {
+  transition:
+    background-color 1200ms ease,
+    color 1200ms ease;
+}
+
+.christmas-dark {
+  background-color: #3a0d14;
+  color: #fff6f2;
+}
+
+.christmas-dark .home-glow--left {
+  background: #8c2431;
+  opacity: 0.5;
+}
+
+.christmas-dark .home-glow--right {
+  background: #a8323e;
+  opacity: 0.4;
+}
+
+.christmas-dark .home-eyebrow,
+.christmas-dark .home-social {
+  color: #ffd9d2;
+}
+
+.christmas-dark .home-social:hover {
+  background-color: rgb(255 255 255 / 0.1);
+}
+
+.christmas-dark .home-title {
+  color: #fff6f2;
+}
+
+.christmas-dark .home-description,
+.christmas-dark .home-location,
+.christmas-dark .home-footer {
+  color: #e8cfca;
+}
+
+.christmas-dark .home-button--delivery {
+  background-color: #9b2b39;
+  border-color: rgb(255 255 255 / 0.25);
+}
+
+.christmas-dark .home-button--delivery:hover {
+  background-color: #ad3442;
+}
+
+.christmas-dark .home-button--natal {
+  background-color: rgb(255 255 255 / 0.95);
+  border-color: rgb(255 255 255 / 0.4);
+  color: #541720;
+}
+
+.christmas-dark .home-button--natal:hover {
+  background-color: #ffffff;
+}
+
+.christmas-dark .home-button--natal .home-button-description {
+  color: #8b5f63;
+}
+
 .snap-scroll {
   width: 100%;
   height: 100svh;
@@ -151,12 +215,16 @@ textarea:focus-visible {
 
   18% {
     transform: scale(1.14) translateY(-7px);
-    box-shadow: 0 0 0 9px rgb(120 31 43 / 13%), 0 14px 28px rgb(84 23 32 / 24%);
+    box-shadow:
+      0 0 0 9px rgb(120 31 43 / 13%),
+      0 14px 28px rgb(84 23 32 / 24%);
   }
 
   38% {
     transform: scale(0.96) translateY(1px);
-    box-shadow: 0 0 0 15px rgb(120 31 43 / 8%), 0 5px 16px rgb(84 23 32 / 12%);
+    box-shadow:
+      0 0 0 15px rgb(120 31 43 / 8%),
+      0 5px 16px rgb(84 23 32 / 12%);
   }
 
   58% {
@@ -207,11 +275,11 @@ textarea:focus-visible {
 }
 
 .animate-cart-added {
-  animation: cart-added 950ms cubic-bezier(.2,.8,.25,1);
+  animation: cart-added 950ms cubic-bezier(0.2, 0.8, 0.25, 1);
 }
 
 .animate-cart-added .cart-icon {
-  animation: cart-icon-drop 620ms cubic-bezier(.2,.8,.25,1);
+  animation: cart-icon-drop 620ms cubic-bezier(0.2, 0.8, 0.25, 1);
 }
 
 .animate-cart-added .cart-count {
@@ -251,6 +319,63 @@ textarea:focus-visible {
     transform: translateY(-12px);
     opacity: 0;
   }
+}
+
+@keyframes santa-hat-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-60px) rotate(-28deg) scale(0.65);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translateY(4px) rotate(12deg) scale(1.1);
+  }
+
+  82% {
+    transform: translateY(-3px) rotate(-5deg) scale(0.97);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-10deg) scale(1);
+  }
+}
+
+@keyframes santa-hat-wiggle {
+  0%,
+  100% {
+    transform: rotate(-10deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-2deg) translateY(-2px);
+  }
+}
+
+@keyframes christmas-button-wiggle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  25% {
+    transform: translateY(-1px) rotate(-0.4deg);
+  }
+
+  75% {
+    transform: translateY(1px) rotate(0.4deg);
+  }
+}
+
+.santa-hat {
+  animation:
+    santa-hat-drop 850ms cubic-bezier(0.2, 0.8, 0.3, 1) both,
+    santa-hat-wiggle 2s ease-in-out 850ms infinite;
+}
+
+.christmas-button {
+  animation: christmas-button-wiggle 2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

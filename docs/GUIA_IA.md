@@ -39,15 +39,15 @@ fornecidas pela loja.
 src/
   components/
     admin/         Formulários do painel (produto, fotos, token, estilos)
-    catalog/       Galeria, cartões de produto, slideshow e orientação de rolagem
+    catalog/       Galeria, carrossel em tela cheia, cartões, slideshow e rolagem
     order/         Modal de pedido, seletores, sabores e quantidade
+  config.ts        Botões da home e dados da loja, editados diretamente no código
   data/
     catalogs/      Um arquivo JSON por catálogo
-    links.json     Botões da página inicial
-    store.json     WhatsApp, Instagram e condições gerais da loja
   lib/             API do GitHub, validação e carregamento de catálogos JSON
-  pages/           Home, catálogo, painel admin e estado de catálogo não encontrado
+  pages/           Home, catálogo, cardápio de Natal, painel admin e não encontrado
   router/          Rotas centralizadas em AppRouter.tsx
+  theme/           Neve, gorro e fundo escuro do tema de Natal (decorativos)
   types/           Modelos TypeScript compartilhados
   main.tsx         HashRouter e ponto de entrada do React
 ```
@@ -58,8 +58,9 @@ componentes reutilizáveis em `components/` e cada tela em `pages/`.
 ## Rotas e novos catálogos
 
 `src/router/AppRouter.tsx` declara `#/` para a página inicial, `#/encomendas`
-para o catálogo regular, `#/catalogos/:catalogId` para os catálogos especiais e
-`#/admin` para o painel. O carregador em `src/lib/catalogs.ts` tenta primeiro a
+para o catálogo regular, `#/catalogos/:catalogId` para os catálogos especiais,
+`#/cardapio-natal` para o carrossel em tela cheia e `#/admin` para o painel. O
+carregador em `src/lib/catalogs.ts` tenta primeiro a
 versão publicada na branch `database` e usa o JSON importado de
 `src/data/catalogs/` como reserva.
 
@@ -69,7 +70,7 @@ Para criar um catálogo sazonal:
    por exemplo `pascoa-2027.json`.
 2. Ajuste `id`, `title`, `subtitle` e `products`. Use ids de produto
    únicos dentro desse catálogo.
-3. Em `src/data/links.json`, adicione um botão com `href` igual a
+3. Em `src/config.ts`, adicione um item em `homeLinks` com `href` igual a
    `#/catalogos/pascoa-2027`, ou crie outro link para esse caminho em local
    apropriado.
 4. Rode `npm run format` e `npm run build`.
@@ -131,14 +132,61 @@ Cada catálogo é um objeto com `id`, `title`, `subtitle` e uma lista
 
 ## Página inicial e dados da loja
 
-- `src/data/links.json` cria os botões da home. Cada item deve ter `id`, `label`,
-  `description`, `href`, `icon` e `style`. Para rotas internas, use
+- `homeLinks` em `src/config.ts` cria os botões da home. Cada item deve ter `id`,
+  `label`, `description`, `href`, `icon` e `style`. Para rotas internas, use
   `#/encomendas` ou `#/catalogos/<slug>`; para links externos, use URL completa.
-- `src/data/store.json` é a fonte dos contatos e regras gerais: WhatsApp em
+- `store` em `src/config.ts` é a fonte dos contatos e regras gerais: WhatsApp em
   formato internacional só com números, Instagram, antecedência, sinal, cartão,
   retirada, entrega e cancelamento. Evite duplicar esses dados nos componentes.
+- O botão `Cardápio Especial de Natal` em `homeLinks` aponta para
+  `#/cardapio-natal`; use `icon: 'sparkles'` (adicione o ícone em `HomePage.tsx`
+  se trocar).
+- Não há arquivos `links.json` nem `store.json`: esses valores são constantes
+  TypeScript tipadas, editadas diretamente no código.
 - Atualize preços e regras só com uma fonte da confeitaria. Nunca deduza preço,
   prazo, ingrediente ou política ausente do conteúdo confirmado.
+
+## Cardápio de Natal
+
+`src/pages/ChristmasMenuPage.tsx` ocupa a tela inteira com
+`FullScreenCarousel`. As fotos ficam em `public/christimas` e são listadas na
+constante `christmasPhotos` dessa página; use `src` relativo a `public/` e
+mantenha `alt` útil. O carrossel carrega essas imagens direto do site, sem
+consultar a branch `database` do painel. O botão flutuante **Pedir no WhatsApp**
+fica nessa mesma página e usa `getWhatsAppUrl` de `src/lib/whatsapp.ts`; as
+bolinhas do carrossel foram deslocadas para cima para não o encobrir.
+
+`src/components/catalog/FullScreenCarousel.tsx` navega por arraste, bolinhas de
+paginação e setas do teclado. O zoom funciona por pinça de dois dedos ou dois
+toques na imagem (o segundo toque perto do primeiro desfaz o zoom); quando
+ampliada, a imagem pode ser movida com um dedo. Não foi adicionada biblioteca: a
+interação usa Pointer Events com `touch-action: none`, limitando o zoom entre 1x
+e 4x. Mantenha `pointer-events-auto` nos controles; as bolinhas usam
+`stopPropagation` no `pointerdown` para não iniciarem gestos no carrossel.
+
+## Tema de Natal na home
+
+`christmasTheme.enabled` em `src/config.ts` liga e desliga o tema inteiro — com
+`false`, o botão de `id` `natal` também some da home (veja `visibleLinks` em
+`HomePage.tsx`). Com `true`, `src/components/theme/Snowfall.tsx` usa a lib
+`react-snowfall` (canvas) com flocos em SVG e
+`src/components/theme/SantaHat.tsx` coloca
+`public/christimas/gorro.png` sobre o canto superior esquerdo do botão de `id`
+`natal`. Pelos keyframes em `src/index.css`, o gorro cai de cima do botão e,
+junto com o botão (`.christmas-button`), faz uma sacudida leve e contínua.
+
+Ambos são decorativos: `aria-hidden` e `pointer-events-none`. Com
+`prefers-reduced-motion`, a neve não é montada e as sacudidas são desligadas pela
+regra global em `src/index.css`. Se o SVG do floco falhar, a lib desenha círculos
+brancos como reserva. A neve é montada via `createPortal` em `document.body` (o
+canvas some se ficar preso ao `isolation` da home), com `z-0` e
+`pointer-events-none`; os flocos têm contorno vinho suave. Depois de
+`christmasTheme.backgroundDelayMs`, `src/components/theme/useChristmasDark.ts`
+aplica `.christmas-dark` na home: o fundo transita para vinho escuro e os textos
+e ícones ganham versão clara via `.home-*` em `src/index.css`, mantendo a neve
+visível.
+O gorro só existe no botão de Natal — o botão de delivery permanece sem gorro.
+Para desativar tudo, troque apenas a flag para `false`.
 
 ## Fluxo de pedido
 

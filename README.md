@@ -12,18 +12,26 @@ npm run dev
 
 ## Catálogo e pedidos
 
-- A página inicial é configurada em `src/data/links.json`.
+- Os botões da página inicial ficam em `src/config.ts` (`homeLinks`).
 - O catálogo atual fica em `src/data/catalogs/encomendas.json`.
 - Fotos ficam em `public/`. O JSON aceita uma ou várias fotos por produto.
 - Use `"soldOut": true` em um produto para mostrar o selo de esgotado e impedir
   novas encomendas daquele item.
 - Em produtos com `flavors`, `"flavorSelection": "multiple"` permite marcar
   vários sabores; use `"single"` para permitir apenas um.
-- Contatos e condições comerciais são editáveis em `src/data/store.json`.
+- Contatos e condições comerciais ficam em `src/config.ts` (`store`).
 - Os pedidos são montados em etapas e enviados ao WhatsApp para confirmação; o
   site não processa pagamentos.
 - Para catálogos sazonais, adicione outro JSON em `src/data/catalogs/` e um botão
-  para `#/catalogos/<slug>` em `src/data/links.json`.
+  para `#/catalogos/<slug>` em `src/config.ts` (`homeLinks`).
+- O botão **Cardápio Especial de Natal** abre `#/cardapio-natal`, com carrossel em
+  tela cheia e um botão flutuante **Pedir no WhatsApp** na parte inferior central.
+  As fotos ficam em `public/christimas` e são listadas em
+  `src/pages/ChristmasMenuPage.tsx`.
+- O tema de Natal da home (neve + gorro + fundo vinho + botão do cardápio) é
+  ligado/desligado por `christmasTheme.enabled` em `src/config.ts`. Com `false`,
+  o botão **Cardápio Especial de Natal** também desaparece. O fundo escurece
+  depois de `christmasTheme.backgroundDelayMs` para a neve ficar visível.
 
 Quem não mexe com código pode usar o painel em `#/admin` no site publicado
 (`https://ateliedocesonho.github.io/#/admin`). Ele edita o catálogo pelo

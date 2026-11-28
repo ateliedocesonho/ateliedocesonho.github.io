@@ -1,18 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import store from '../data/store.json'
+import { store } from '../config'
 import { OrderModal } from '../components/order/OrderModal'
 import { CatalogEndSlide } from '../components/catalog/CatalogEndSlide'
 import { PhotoSlideshow } from '../components/catalog/PhotoSlideshow'
 import { ProductSlide } from '../components/catalog/ProductSlide'
 import { SiteHeader } from '../components/SiteHeader'
 import { fetchCatalog, getCatalog } from '../lib/catalogs'
-import type {
-  OrderLine,
-  Product,
-  ProductCatalog,
-  StoreSettings,
-} from '../types/catalog'
+import type { OrderLine, Product, ProductCatalog } from '../types/catalog'
 import { CatalogNotFoundPage } from './CatalogNotFoundPage'
 
 interface CatalogPageProps {
@@ -246,7 +241,7 @@ export function CatalogPage({ catalogId: requestedCatalog }: CatalogPageProps) {
       ))}
 
       <CatalogEndSlide
-        store={store as StoreSettings}
+        store={store}
         onStartOrder={() => {
           const firstAvailable = products.find((product) => !product.soldOut)
           if (firstAvailable) openOrder(firstAvailable)
@@ -262,7 +257,7 @@ export function CatalogPage({ catalogId: requestedCatalog }: CatalogPageProps) {
           onLinesChange={setCartLines}
           onAddToCart={showCartAddedFeedback}
           cartView={cartView}
-          store={store as StoreSettings}
+          store={store}
           onClose={closeOrder}
         />
       )}

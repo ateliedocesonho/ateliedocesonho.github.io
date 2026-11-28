@@ -1,4 +1,4 @@
-import store from '../data/store.json'
+import { store } from '../config'
 
 export function getWhatsAppUrl(
   message = 'Olá! Vim pelo site do Ateliê Doce Sonho.',
