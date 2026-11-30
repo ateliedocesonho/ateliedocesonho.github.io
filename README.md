@@ -12,7 +12,7 @@ npm run dev
 
 ## Catálogo e pedidos
 
-- Os botões da página inicial ficam em `src/config.ts` (`homeLinks`).
+- Os botões da página inicial ficam em `src/components/home/`.
 - O catálogo atual fica em `src/data/catalogs/encomendas.json`.
 - Fotos ficam em `public/`. O JSON aceita uma ou várias fotos por produto.
 - Use `"soldOut": true` em um produto para mostrar o selo de esgotado e impedir
@@ -22,8 +22,8 @@ npm run dev
 - Contatos e condições comerciais ficam em `src/config.ts` (`store`).
 - Os pedidos são montados em etapas e enviados ao WhatsApp para confirmação; o
   site não processa pagamentos.
-- Para catálogos sazonais, adicione outro JSON em `src/data/catalogs/` e um botão
-  para `#/catalogos/<slug>` em `src/config.ts` (`homeLinks`).
+- Para catálogos sazonais, adicione outro JSON em `src/data/catalogs/`, registre a
+  rota em `src/router/AppRouter.tsx` e crie o botão em `src/components/home/`.
 - O botão **Cardápio Especial de Natal** abre `#/cardapio-natal`, com carrossel em
   tela cheia e um botão flutuante **Pedir no WhatsApp** na parte inferior central.
   As fotos ficam em `public/christimas` e são listadas em

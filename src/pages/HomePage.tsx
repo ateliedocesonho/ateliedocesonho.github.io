@@ -1,53 +1,20 @@
-import {
-  ArrowRight,
-  Gift,
-  Heart,
-  Instagram,
-  MessageCircle,
-  ShoppingBag,
-  Sparkles,
-} from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
-import { SantaHat } from '../components/theme/SantaHat'
+import { Heart, Instagram, MessageCircle } from 'lucide-react'
+import { ChristmasMenuButton } from '../components/home/ChristmasMenuButton'
+import { DeliveryButton } from '../components/home/DeliveryButton'
 import { Snowfall } from '../components/theme/Snowfall'
 import { useChristmasDark } from '../components/theme/useChristmasDark'
-import { christmasTheme, homeLinks, store } from '../config'
+import { christmasTheme, store } from '../config'
 import { getWhatsAppUrl } from '../lib/whatsapp'
-import { useEffect } from 'react'
-
-const icons: Record<string, typeof Gift> = {
-  'shopping-bag': ShoppingBag,
-  gift: Gift,
-  sparkles: Sparkles,
-}
-
-const visibleLinks = christmasTheme.enabled
-  ? homeLinks
-  : homeLinks.filter((link) => link.id !== 'natal')
 
 export function HomePage() {
-  const navigate = useNavigate()
-
   const dark = useChristmasDark(
     christmasTheme.enabled,
     christmasTheme.backgroundDelayMs,
   )
 
-  useEffect(() => {
-    if (visibleLinks.length !== 1) return
-
-    const [link] = visibleLinks
-    if (link.href.startsWith('#')) {
-      navigate(link.href.slice(1))
-    } else {
-      // comentado por enquanto para evitar que seja redirecionado ao desativar o tema de natal
-      // window.location.href = link.href
-    }
-  }, [navigate])
-
   return (
     <main
-      className={`grain relative flex min-h-[100svh] flex-col items-center overflow-hidden bg-[#fbf8f3] px-6 pb-8 pt-12 text-center ${dark ? 'christmas-dark' : ''}`}
+      className={`grain relative flex min-h-[100vh] flex-col items-center overflow-hidden bg-[#fbf8f3] px-6 pb-8 pt-12 text-center ${dark ? 'christmas-dark' : ''}`}
     >
       <div
         aria-hidden="true"
@@ -77,62 +44,8 @@ export function HomePage() {
         </p>
 
         <div className="mt-9 flex w-full flex-col gap-3">
-          {visibleLinks.map((item) => {
-            const Icon = icons[item.icon] ?? Gift
-            const isChristmas = item.id === 'natal'
-            const buttonContent = (
-              <>
-                {isChristmas && <SantaHat />}
-                <span
-                  className={`flex h-10 w-10 items-center justify-center rounded-full ${
-                    item.style === 'primary'
-                      ? 'bg-white/15'
-                      : 'bg-[#781f2b]/[.08]'
-                  }`}
-                >
-                  <Icon size={19} strokeWidth={1.8} />
-                </span>
-                <span className="min-w-0 flex-1 text-left">
-                  <span className="block text-[15px] font-semibold">
-                    {item.label}
-                  </span>
-                  <span
-                    className={`home-button-description mt-0.5 block text-xs ${
-                      item.style === 'primary'
-                        ? 'text-white/75'
-                        : 'text-[#856f6a]'
-                    }`}
-                  >
-                    {item.description}
-                  </span>
-                </span>
-                <ArrowRight size={17} className="opacity-65" />
-              </>
-            )
-            const className = `home-button home-button--${item.id} flex min-h-[70px] items-center gap-3 rounded-2xl px-4 text-sm shadow-sm transition duration-200 active:scale-[.98] ${
-              isChristmas ? 'relative christmas-button' : ''
-            } ${
-              item.style === 'primary'
-                ? 'bg-[#781f2b] text-white shadow-[#781f2b]/15 hover:bg-[#641a25]'
-                : 'border border-[#eaded4] bg-white/85 text-[#541720] hover:border-[#781f2b]/40 hover:bg-white'
-            }`
-
-            return item.href.startsWith('#') ? (
-              <Link key={item.id} to={item.href.slice(1)} className={className}>
-                {buttonContent}
-              </Link>
-            ) : (
-              <a
-                key={item.id}
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                className={className}
-              >
-                {buttonContent}
-              </a>
-            )
-          })}
+          <DeliveryButton />
+          <ChristmasMenuButton />
         </div>
 
         <p className="home-location mt-7 flex items-center gap-1.5 text-xs text-[#927f7b]">

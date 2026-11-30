@@ -40,14 +40,15 @@ src/
   components/
     admin/         Formulários do painel (produto, fotos, token, estilos)
     catalog/       Galeria, carrossel em tela cheia, cartões, slideshow e rolagem
+    home/          Botões de ação da home (delivery e cardápio de Natal)
     order/         Modal de pedido, seletores, sabores e quantidade
-  config.ts        Botões da home e dados da loja, editados diretamente no código
+    theme/         Neve, gorro e estado do fundo escuro do tema de Natal
+  config.ts        Flag do tema e dados da loja, editados diretamente no código
   data/
     catalogs/      Um arquivo JSON por catálogo
   lib/             API do GitHub, validação e carregamento de catálogos JSON
   pages/           Home, catálogo, cardápio de Natal, painel admin e não encontrado
   router/          Rotas centralizadas em AppRouter.tsx
-  theme/           Neve, gorro e fundo escuro do tema de Natal (decorativos)
   types/           Modelos TypeScript compartilhados
   main.tsx         HashRouter e ponto de entrada do React
 ```
@@ -70,9 +71,8 @@ Para criar um catálogo sazonal:
    por exemplo `pascoa-2027.json`.
 2. Ajuste `id`, `title`, `subtitle` e `products`. Use ids de produto
    únicos dentro desse catálogo.
-3. Em `src/config.ts`, adicione um item em `homeLinks` com `href` igual a
-   `#/catalogos/pascoa-2027`, ou crie outro link para esse caminho em local
-   apropriado.
+3. Crie um botão em `src/components/home/` (como `ChristmasMenuButton`) com
+   `href` igual a `#/catalogos/pascoa-2027` e renderize-o em `HomePage.tsx`.
 4. Rode `npm run format` e `npm run build`.
 
 O carregador já descobre o arquivo; em geral não é preciso criar outra página ou
@@ -132,15 +132,15 @@ Cada catálogo é um objeto com `id`, `title`, `subtitle` e uma lista
 
 ## Página inicial e dados da loja
 
-- `homeLinks` em `src/config.ts` cria os botões da home. Cada item deve ter `id`,
-  `label`, `description`, `href`, `icon` e `style`. Para rotas internas, use
+- Os botões da home ficam em `src/components/home/`, com o visual compartilhado em
+  `HomeActionButton`. `DeliveryButton` e `ChristmasMenuButton` passam apenas
+  `id`, `label`, `description`, `href`, `icon` e `style`. Para rotas internas, use
   `#/encomendas` ou `#/catalogos/<slug>`; para links externos, use URL completa.
 - `store` em `src/config.ts` é a fonte dos contatos e regras gerais: WhatsApp em
   formato internacional só com números, Instagram, antecedência, sinal, cartão,
   retirada, entrega e cancelamento. Evite duplicar esses dados nos componentes.
-- O botão `Cardápio Especial de Natal` em `homeLinks` aponta para
-  `#/cardapio-natal`; use `icon: 'sparkles'` (adicione o ícone em `HomePage.tsx`
-  se trocar).
+- O `ChristmasMenuButton` aponta para `#/cardapio-natal`, usa o ícone `Sparkles` e
+  o gorro. Ele retorna `null` quando `christmasTheme.enabled` é `false`.
 - Não há arquivos `links.json` nem `store.json`: esses valores são constantes
   TypeScript tipadas, editadas diretamente no código.
 - Atualize preços e regras só com uma fonte da confeitaria. Nunca deduza preço,
@@ -167,11 +167,10 @@ e 4x. Mantenha `pointer-events-auto` nos controles; as bolinhas usam
 ## Tema de Natal na home
 
 `christmasTheme.enabled` em `src/config.ts` liga e desliga o tema inteiro — com
-`false`, o botão de `id` `natal` também some da home (veja `visibleLinks` em
-`HomePage.tsx`). Com `true`, `src/components/theme/Snowfall.tsx` usa a lib
-[`react-snowfall`](https://github.com/cahilfoley/react-snowfall) (canvas) com a
-imagem `public/christimas/floco-de-neve.svg` (Snow, de Ankush Syal, via SVG
-Repo, CC Attribution — créditos no cabeçalho do arquivo) e
+`false`, `ChristmasMenuButton` retorna `null` e o botão de `id` `natal` some da
+home. Com `true`, `src/components/theme/Snowfall.tsx` usa a lib
+[`react-snowfall`](https://github.com/cahilfoley/react-snowfall) (canvas) com
+flocos brancos simples (sem imagens, para não pesar no mobile) e
 `src/components/theme/SantaHat.tsx` coloca
 `public/christimas/gorro.png` sobre o canto superior esquerdo do botão de `id`
 `natal`. Pelos keyframes em `src/index.css`, o gorro cai de cima do botão e,
@@ -179,12 +178,11 @@ junto com o botão (`.christmas-button`), faz uma sacudida leve e contínua.
 
 Ambos são decorativos: `aria-hidden` e `pointer-events-none`. Com
 `prefers-reduced-motion`, a neve não é montada e as sacudidas são desligadas pela
-regra global em `src/index.css`. Se a imagem do floco falhar, a lib desenha círculos
-brancos como reserva. Seguindo o README da lib, o canvas recebe
+regra global em `src/index.css`. Seguindo o README da lib, o canvas recebe
 `style={{ position: 'fixed', width: '100vw', height: '100vh' }}`, mais `zIndex: 0`
 e `pointerEvents: 'none'`. Ele é montado via `createPortal` em `document.body`
-(sem o portal ele some dentro do `isolation` da home); os flocos têm contorno
-vinho suave. Depois de `christmasTheme.backgroundDelayMs`,
+(sem o portal ele some dentro do `isolation` da home). Depois de
+`christmasTheme.backgroundDelayMs`,
 `src/components/theme/useChristmasDark.ts`
 aplica `.is-dark` em `.christmas-backdrop`: o fundo vinho entra por `opacity`
 (compositor, sem repintar a tela a cada frame) e os textos e ícones ganham versão

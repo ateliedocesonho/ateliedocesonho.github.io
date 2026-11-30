@@ -1,4 +1,4 @@
-import type { HomeLink, StoreSettings } from './types/catalog'
+import type { StoreSettings } from './types/catalog'
 
 // Tema de Natal da home. `false` desliga neve, gorro, fundo escuro e esconde o
 // botão do cardápio. `backgroundDelayMs` define quando o fundo vira vinho.
@@ -21,22 +21,3 @@ export const store: StoreSettings = {
   transportPolicy:
     'O cliente deve solicitar o Uber Flash; o ateliê não se responsabiliza por problemas ou acidentes durante o transporte.',
 }
-
-export const homeLinks: HomeLink[] = [
-  {
-    id: 'delivery',
-    label: 'Pedir delivery agora',
-    description: 'Pedidos imediatos pela plataforma.',
-    href: 'https://instadelivery.com.br/ateliedocesonho',
-    icon: 'shopping-bag',
-    style: 'primary',
-  },
-  {
-    id: 'natal',
-    label: 'Cardápio Especial de Natal',
-    description: 'Delícias especiais para deixar seu Natal mais doce',
-    href: '#/cardapio-natal',
-    icon: 'sparkles',
-    style: 'secondary',
-  },
-]

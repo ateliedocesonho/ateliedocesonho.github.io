@@ -49,12 +49,3 @@ export interface OrderLine {
   flavors: string[]
   quantity: number
 }
-
-export interface HomeLink {
-  id: string
-  label: string
-  description: string
-  href: string
-  icon: string
-  style: 'primary' | 'secondary'
-}
